@@ -2,7 +2,7 @@
 builder = "nixpacks"
 
 [deploy]
-startCommand = "python relay_bridge.py"
+startCommand = "python relay_bridge_cloud.py"
 restartPolicyType = "ON_FAILURE"
 restartPolicyMaxRetries = 10
 
