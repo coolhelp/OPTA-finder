@@ -1,0 +1,60 @@
+{
+  "server": {
+    "host": "0.0.0.0",
+    "port": 8080,
+    "api_key": "movesbook-test-key-2025"
+  },
+  "cloud_platform": {
+    "url": "https://movesbook.net",
+    "webhook_endpoint": "/api/access-control/webhook",
+    "api_key": "your-movesbook-api-key-here"
+  },
+  "relay_devices": [
+    {
+      "id": "relay_1",
+      "name": "Virtual Door 1 (Simulated)",
+      "type": "modbus_tcp",
+      "host": "127.0.0.1",
+      "port": 502,
+      "unit_id": 1,
+      "relay_number": 1,
+      "open_duration": 3
+    },
+    {
+      "id": "relay_2",
+      "name": "Virtual Door 2 (Simulated)",
+      "type": "modbus_tcp",
+      "host": "127.0.0.1",
+      "port": 502,
+      "unit_id": 1,
+      "relay_number": 2,
+      "open_duration": 3
+    },
+    {
+      "id": "relay_3",
+      "name": "Virtual Door 3 (Simulated)",
+      "type": "modbus_tcp",
+      "host": "127.0.0.1",
+      "port": 502,
+      "unit_id": 1,
+      "relay_number": 3,
+      "open_duration": 3
+    },
+    {
+      "id": "relay_4",
+      "name": "Virtual Door 4 (Simulated)",
+      "type": "modbus_tcp",
+      "host": "127.0.0.1",
+      "port": 502,
+      "unit_id": 1,
+      "relay_number": 4,
+      "open_duration": 3
+    }
+  ],
+  "polling": {
+    "enabled": false,
+    "interval": 5,
+    "endpoint": "/api/access-control/pending-commands"
+  }
+}
+
