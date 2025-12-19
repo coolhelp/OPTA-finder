@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPTA Finder - Professional Access Control System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --dark: #1f2937;
+            --light: #f9fafb;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0f172a;
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            background: linear-gradient(45deg, #0f172a, #1e293b, #0f172a);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(99, 102, 241, 0.03) 2px, rgba(99, 102, 241, 0.03) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(99, 102, 241, 0.03) 2px, rgba(99, 102, 241, 0.03) 4px);
+            animation: moveGrid 20s linear infinite;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        @keyframes moveGrid {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+        
+        .logo {
+            font-size: 64px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .header h1 {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+        }
+        
+        .header p {
+            font-size: 18px;
+            color: #94a3b8;
+            font-weight: 300;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(99, 102, 241, 0.2);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 20px;
+            font-size: 14px;
+            margin-top: 15px;
+            color: #a5b4fc;
+        }
+        
+        /* Stats Dashboard */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .stat-card:hover::before {
+            left: 100%;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(99, 102, 241, 0.5);
+            box-shadow: 0 20px 60px rgba(99, 102, 241, 0.3);
+        }
+        
+        .stat-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+        
+        .stat-value {
+            font-size: 56px;
+            font-weight: 800;
+            margin: 15px 0;
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+        
+        /* Devices Grid */
+        .devices-section h2 {
+            font-size: 32px;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+        
+        .devices-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .device-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .device-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #6366f1, #a855f7, #ec4899);
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+        
+        .device-card:hover::after {
+            transform: scaleX(1);
+        }
+        
+        .device-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: rgba(99, 102, 241, 0.5);
+            box-shadow: 0 25px 70px rgba(99, 102, 241, 0.4);
+        }
+        
+        .device-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .device-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+        }
+        
+        .status-indicator {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #64748b;
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        .status-indicator.active {
+            background: var(--success);
+            box-shadow: 0 0 20px var(--success), 0 0 40px var(--success);
+            animation: pulseGlow 1.5s ease-in-out infinite;
+        }
+        
+        .status-indicator.active::after {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            border: 2px solid var(--success);
+            border-radius: 50%;
+            animation: ripple 1.5s ease-out infinite;
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        @keyframes ripple {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.5);
+                opacity: 0;
+            }
+        }
+        
+        .device-info {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+        
+        .device-info div {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        
+        .device-info div:last-child {
+            margin-bottom: 0;
+        }
+        
+        .device-info strong {
+            color: #94a3b8;
+        }
+        
+        .device-info span {
+            color: white;
+            font-weight: 600;
+        }
+        
+        .test-btn {
+            width: 100%;
+            padding: 18px;
+            font-size: 16px;
+            font-weight: 700;
+            color: white;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .test-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .test-btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .test-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.6);
+        }
+        
+        .test-btn:active {
+            transform: translateY(0);
+        }
+        
+        .test-btn:disabled {
+            background: #64748b;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .result {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            display: none;
+            animation: slideIn 0.4s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .result.success {
+            background: rgba(16, 185, 129, 0.2);
+            border: 2px solid var(--success);
+            color: #6ee7b7;
+        }
+        
+        .result.error {
+            background: rgba(239, 68, 68, 0.2);
+            border: 2px solid var(--danger);
+            color: #fca5a5;
+        }
+        
+        /* API Section */
+        .api-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 40px;
+        }
+        
+        .api-section h2 {
+            font-size: 32px;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+        
+        .api-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+        }
+        
+        .api-example {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 12px;
+            padding: 25px;
+        }
+        
+        .api-example h3 {
+            color: #a5b4fc;
+            font-size: 18px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .api-example .method {
+            display: inline-block;
+            padding: 4px 12px;
+            background: var(--primary);
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        
+        .code-block {
+            background: #0f172a;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 8px;
+            padding: 20px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            overflow-x: auto;
+            color: #e2e8f0;
+        }
+        
+        .code-block .key {
+            color: #a5b4fc;
+        }
+        
+        .code-block .string {
+            color: #34d399;
+        }
+        
+        .code-block .number {
+            color: #fbbf24;
+        }
+        
+        /* Live Activity Feed */
+        .activity-feed {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 40px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .activity-feed h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border-left: 3px solid transparent;
+            animation: slideInLeft 0.3s ease-out;
+        }
+        
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .activity-item.success {
+            border-left-color: var(--success);
+        }
+        
+        .activity-item.error {
+            border-left-color: var(--danger);
+        }
+        
+        .activity-icon {
+            font-size: 24px;
+        }
+        
+        .activity-content {
+            flex: 1;
+        }
+        
+        .activity-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .activity-time {
+            font-size: 12px;
+            color: #64748b;
+        }
+        
+        /* System Health */
+        .health-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .health-indicators {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .health-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+        }
+        
+        .health-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--success);
+            box-shadow: 0 0 10px var(--success);
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+        
+        .health-label {
+            font-size: 14px;
+            color: #94a3b8;
+        }
+        
+        .health-value {
+            margin-left: auto;
+            font-weight: 700;
+            color: white;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #64748b;
+            font-size: 14px;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 32px;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .devices-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">🏢</div>
+            <h1>OPTA Finder Access Control</h1>
+            <p>Enterprise-Grade Door Access Management System</p>
+            <div class="badge">🔒 Powered by MovesBook.net | Real-time Relay Control</div>
+        </div>
+        
+        <!-- System Health -->
+        <div class="health-panel">
+            <h2 style="margin-bottom: 20px; font-size: 24px; font-weight: 700;">🔋 System Health</h2>
+            <div class="health-indicators">
+                <div class="health-item">
+                    <div class="health-dot"></div>
+                    <div class="health-label">Bridge Status</div>
+                    <div class="health-value">ONLINE</div>
+                </div>
+                <div class="health-item">
+                    <div class="health-dot"></div>
+                    <div class="health-label">OPTA Connection</div>
+                    <div class="health-value">CONNECTED</div>
+                </div>
+                <div class="health-item">
+                    <div class="health-dot"></div>
+                    <div class="health-label">API Endpoint</div>
+                    <div class="health-value">READY</div>
+                </div>
+                <div class="health-item">
+                    <div class="health-dot"></div>
+                    <div class="health-label">Response Time</div>
+                    <div class="health-value" id="response-time">< 50ms</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Statistics -->
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-value" id="total-commands">0</div>
+                <div class="stat-label">Total Commands</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-value" id="successful" style="background: linear-gradient(135deg, #10b981, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">0</div>
+                <div class="stat-label">Successful</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">❌</div>
+                <div class="stat-value" id="failed" style="background: linear-gradient(135deg, #ef4444, #f87171); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">0</div>
+                <div class="stat-label">Failed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🚪</div>
+                <div class="stat-value" id="devices">0</div>
+                <div class="stat-label">Active Devices</div>
+            </div>
+        </div>
+        
+        <!-- Devices -->
+        <div class="devices-section">
+            <h2>🔌 Connected Devices</h2>
+            <div class="devices-grid" id="devices-grid">
+                <!-- Loaded dynamically -->
+            </div>
+        </div>
+        
+        <!-- Live Activity -->
+        <div class="activity-feed">
+            <h2>📡 Live Activity Feed</h2>
+            <div id="activity-list">
+                <div class="activity-item success">
+                    <div class="activity-icon">🚀</div>
+                    <div class="activity-content">
+                        <div class="activity-title">System Initialized</div>
+                        <div class="activity-time">Just now</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- API Documentation -->
+        <div class="api-section">
+            <h2>💻 API Integration</h2>
+            <p style="color: #94a3b8; margin-bottom: 30px; font-size: 16px;">
+                Production-ready REST API for movesbook.net platform integration
+            </p>
+            
+            <div class="api-grid">
+                <div class="api-example">
+                    <h3><span class="method">POST</span> Open Relay</h3>
+                    <div class="code-block"><span class="key">POST</span> /relay/open
+<span class="key">Authorization:</span> Bearer movesbook-test-key-2025
+<span class="key">Content-Type:</span> application/json
+
+{
+  <span class="key">"relay_id"</span>: <span class="number">1</span>,
+  <span class="key">"duration"</span>: <span class="number">3</span>
+}</div>
+                </div>
+                
+                <div class="api-example">
+                    <h3><span class="method" style="background: var(--success);">GET</span> System Status</h3>
+                    <div class="code-block"><span class="key">GET</span> /status
+
+<span class="key">Response:</span>
+{
+  <span class="key">"status"</span>: <span class="string">"running"</span>,
+  <span class="key">"devices"</span>: <span class="number">4</span>,
+  <span class="key">"statistics"</span>: { ... }
+}</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p style="font-size: 16px; margin-bottom: 10px;">🔐 Secure Bridge Application • OPTA Finder Professional Integration</p>
+            <p>Built for MovesBook.net Sport Club Management Platform | Version 1.0 | 2025</p>
+        </div>
+    </div>
+    
+    <script>
+        const API_KEY = 'movesbook-test-key-2025';
+        const BASE_URL = window.location.origin;
+        let activityLog = [];
+        
+        // Add activity
+        function addActivity(icon, title, type = 'success') {
+            const item = document.createElement('div');
+            item.className = `activity-item ${type}`;
+            item.innerHTML = `
+                <div class="activity-icon">${icon}</div>
+                <div class="activity-content">
+                    <div class="activity-title">${title}</div>
+                    <div class="activity-time">${new Date().toLocaleTimeString()}</div>
+                </div>
+            `;
+            
+            const list = document.getElementById('activity-list');
+            list.insertBefore(item, list.firstChild);
+            
+            // Keep only last 10 items
+            while (list.children.length > 10) {
+                list.removeChild(list.lastChild);
+            }
+        }
+        
+        // Load status
+        async function loadStatus() {
+            try {
+                const start = Date.now();
+                const response = await fetch(`${BASE_URL}/status`);
+                const data = await response.json();
+                const responseTime = Date.now() - start;
+                
+                document.getElementById('total-commands').textContent = data.statistics?.total_commands || 0;
+                document.getElementById('successful').textContent = data.statistics?.successful_commands || 0;
+                document.getElementById('failed').textContent = data.statistics?.failed_commands || 0;
+                document.getElementById('devices').textContent = data.devices || 0;
+                document.getElementById('response-time').textContent = `${responseTime}ms`;
+                
+            } catch (error) {
+                console.error('Error loading status:', error);
+            }
+        }
+        
+        // Load devices
+        async function loadDevices() {
+            try {
+                const response = await fetch(`${BASE_URL}/devices`);
+                const data = await response.json();
+                
+                const grid = document.getElementById('devices-grid');
+                grid.innerHTML = '';
+                
+                data.devices.forEach(device => {
+                    const card = document.createElement('div');
+                    card.className = 'device-card';
+                    card.innerHTML = `
+                        <div class="device-header">
+                            <div class="device-title">${device.name}</div>
+                            <div class="status-indicator" id="status-${device.id}"></div>
+                        </div>
+                        <div class="device-info">
+                            <div><strong>Device ID:</strong> <span>${device.id}</span></div>
+                            <div><strong>Connection:</strong> <span>${device.type}</span></div>
+                            <div><strong>Relay Number:</strong> <span>#${device.relay_number || 1}</span></div>
+                            <div><strong>Status:</strong> <span id="state-${device.id}">Ready</span></div>
+                        </div>
+                        <button class="test-btn" onclick="testRelay('${device.id}', '${device.name}')">
+                            ⚡ Test - Open Door
+                        </button>
+                        <div class="result" id="result-${device.id}"></div>
+                    `;
+                    grid.appendChild(card);
+                });
+                
+                addActivity('🔌', `${data.devices.length} devices loaded successfully`, 'success');
+                
+            } catch (error) {
+                console.error('Error loading devices:', error);
+                addActivity('⚠️', 'Failed to load devices', 'error');
+            }
+        }
+        
+        // Test relay
+        async function testRelay(deviceId, deviceName) {
+            const button = event.target;
+            const resultDiv = document.getElementById(`result-${deviceId}`);
+            const statusDot = document.getElementById(`status-${deviceId}`);
+            const stateText = document.getElementById(`state-${deviceId}`);
+            
+            button.disabled = true;
+            button.textContent = '⏳ Opening...';
+            resultDiv.style.display = 'none';
+            stateText.textContent = 'Opening...';
+            
+            const startTime = Date.now();
+            
+            try {
+                const response = await fetch(`${BASE_URL}/relay/open`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${API_KEY}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ relay_id: deviceId })
+                });
+                
+                const data = await response.json();
+                const responseTime = Date.now() - startTime;
+                
+                button.disabled = false;
+                button.textContent = '⚡ Test - Open Door';
+                resultDiv.style.display = 'block';
+                
+                if (data.success) {
+                    resultDiv.className = 'result success';
+                    resultDiv.innerHTML = `
+                        <strong>✅ SUCCESS!</strong><br>
+                        Door "${deviceName}" opened successfully<br>
+                        <small>Response time: ${responseTime}ms | Relay will auto-close in 3s</small>
+                    `;
+                    
+                    stateText.textContent = 'Door Open';
+                    statusDot.classList.add('active');
+                    
+                    addActivity('🚪', `${deviceName} opened successfully`, 'success');
+                    
+                    setTimeout(() => {
+                        statusDot.classList.remove('active');
+                        stateText.textContent = 'Ready';
+                        resultDiv.style.display = 'none';
+                    }, 3500);
+                    
+                } else {
+                    resultDiv.className = 'result error';
+                    resultDiv.innerHTML = `
+                        <strong>❌ FAILED</strong><br>
+                        ${data.error || 'Unknown error'}<br>
+                        <small>Check OPTA connection and bridge logs</small>
+                    `;
+                    
+                    stateText.textContent = 'Error';
+                    addActivity('⚠️', `Failed to open ${deviceName}`, 'error');
+                }
+                
+                loadStatus();
+                
+            } catch (error) {
+                button.disabled = false;
+                button.textContent = '⚡ Test - Open Door';
+                resultDiv.style.display = 'block';
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `
+                    <strong>❌ CONNECTION ERROR</strong><br>
+                    ${error.message}<br>
+                    <small>Ensure bridge application is running</small>
+                `;
+                
+                stateText.textContent = 'Error';
+                addActivity('⚠️', 'Connection error', 'error');
+            }
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadStatus();
+            loadDevices();
+            
+            // Auto-refresh
+            setInterval(loadStatus, 3000);
+            
+            setTimeout(() => {
+                addActivity('🎯', 'System ready for testing', 'success');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
